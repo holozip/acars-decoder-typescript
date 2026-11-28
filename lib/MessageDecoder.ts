@@ -82,6 +82,7 @@ const pluginClasses = [
   Plugins.Label_H1_OHMA,
   Plugins.Label_H1_OFP,
   Plugins.Label_H1_Paren,
+  Plugins.Label_H1_SB016BA,
   Plugins.Label_H1_WRN,
   Plugins.Label_H1_StarPOS,
   Plugins.Label_H1_SWA_Track,
