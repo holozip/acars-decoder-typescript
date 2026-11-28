@@ -8,3 +8,5 @@ export type {
   LoadsheetKind,
   LoadsheetStatus,
 } from './lib/utils/loadsheet';
+export { decodeVhfPayload } from './lib/vhf';
+export type { VhfPayloadInput, VhfPayloadResult } from './lib/vhf';

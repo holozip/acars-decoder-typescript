@@ -40,6 +40,8 @@ With `npm`:
 npm install @airframes/acars-decoder
 ```
 
+This fork provides a VHF payload entry point for the spectrum dashboard. See the [branching and contribution workflow](docs/spectrum-branches.md).
+
 # Usage
 
 Documentation coming soon.

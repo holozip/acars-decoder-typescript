@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   build:
+    if: github.repository == 'airframesio/acars-decoder-typescript'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
