@@ -122,15 +122,12 @@ describe('Label H1 SB016BA', () => {
         'Pitch angle': '2.5°',
         'Fuel temperature': '11 °C',
         'Total air temperature (TAT)': '-22.7 °C',
-        'Engine oil quantity':
-          'Engine row 1: 23.17 US qt / Engine row 2: 20.50 US qt',
-        'Oil temperature': 'Engine row 1: 70.4 °C / Engine row 2: 71.1 °C',
-        'Oil pressure': 'Engine row 1: 43.2 psi / Engine row 2: 46.0 psi',
-        'Engine row pressure':
-          'Engine row 1: 3.63 psia / Engine row 2: 3.63 psia',
-        'Fan speed (N1)': 'Engine row 1: 89.6% / Engine row 2: 89.7%',
-        'Second shaft speed (N2)':
-          'Engine row 1: 100.3% / Engine row 2: 100.5%',
+        'Engine oil quantity': 'L 23.17 / R 20.50 US qt',
+        'Oil temperature': 'L 70.4 / R 71.1 °C',
+        'Oil pressure': 'L 43.2 / R 46.0 psi',
+        'Engine row pressure': 'L 3.63 / R 3.63 psia',
+        'Fan speed (N1)': 'L 89.6 / R 89.7%',
+        'Second shaft speed (N2)': 'L 100.3 / R 100.5%',
       },
       remainingEngineRows: ['...........', '...........'],
     },
@@ -170,16 +167,13 @@ describe('Label H1 SB016BA', () => {
         'Pitch angle': '2.3°',
         'Fuel temperature': '12 °C',
         'Total air temperature (TAT)': '-23.1 °C',
-        'Engine oil quantity':
-          'Engine row 1: 15.35 US qt / Engine row 2: 18.22 US qt',
-        'Oil temperature': 'Engine row 1: 116.0 °C / Engine row 2: 116.2 °C',
-        'Oil pressure': 'Engine row 1: 103.3 psi / Engine row 2: 107.2 psi',
-        'Engine row pressure':
-          'Engine row 1: 3.62 psia / Engine row 2: 3.62 psia',
-        'Fan speed (N1)': 'Engine row 1: 88.7% / Engine row 2: 89.1%',
-        'Second shaft speed (N2)': 'Engine row 1: 90.6% / Engine row 2: 91.1%',
-        'High-pressure shaft speed (N3)':
-          'Engine row 1: 90.9% / Engine row 2: 90.8%',
+        'Engine oil quantity': 'L 15.35 / R 18.22 US qt',
+        'Oil temperature': 'L 116.0 / R 116.2 °C',
+        'Oil pressure': 'L 103.3 / R 107.2 psi',
+        'Engine row pressure': 'L 3.62 / R 3.62 psia',
+        'Fan speed (N1)': 'L 88.7 / R 89.1%',
+        'Second shaft speed (N2)': 'L 90.6 / R 91.1%',
+        'High-pressure shaft speed (N3)': 'L 90.9 / R 90.8%',
       },
       remainingEngineRows: ['', ''],
     },
@@ -231,13 +225,13 @@ describe('Label H1 SB016BA', () => {
           type: 'tentative_egt',
           code: 'EGT',
           label: 'Exhaust gas temperature (EGT)',
-          value: 'Engine row 1: 542 °C / Engine row 2: 541 °C',
+          value: 'L 542 / R 541 °C',
         },
         {
           type: 'tentative_epr',
           code: 'EPR',
           label: 'Engine pressure ratio (EPR)',
-          value: 'Engine row 1: Unavailable / Engine row 2: 1.425',
+          value: 'L — / R 1.425',
         },
       ]),
     );
@@ -268,13 +262,19 @@ describe('Label H1 SB016BA', () => {
       type: 'oil_quantity',
       code: 'OILQ',
       label: 'Engine oil quantity',
-      value: 'Engine row 1: Unavailable / Engine row 2: 20.00 US qt',
+      value: 'L — / R 20.00 US qt',
+    });
+    expect(result.formatted.items).toContainEqual({
+      type: 'oil_pressure',
+      code: 'OILP',
+      label: 'Oil pressure',
+      value: 'L 43.0 psi / R —',
     });
     expect(result.formatted.items).toContainEqual({
       type: 'engine_row_pressure',
       code: 'PRESS',
       label: 'Engine row pressure',
-      value: 'Engine row 1: Unavailable / Engine row 2: 3.60 psia',
+      value: 'L — / R 3.60 psia',
     });
   });
 

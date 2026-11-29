@@ -268,12 +268,12 @@ export class Label_H1_SB016BA extends DecoderPlugin {
       });
       if (values.every((value) => value === null)) continue;
 
+      const unitIndex = values[1] === null ? 0 : 1;
       const formatted = values.map((value, index) => {
-        const reading =
-          value === null
-            ? 'Unavailable'
-            : `${value.toFixed(field.decimals)}${field.unit}`;
-        return `Engine row ${index + 1}: ${reading}`;
+        const side = index === 0 ? 'L' : 'R';
+        if (value === null) return `${side} —`;
+        const unit = index === unitIndex ? field.unit : '';
+        return `${side} ${value.toFixed(field.decimals)}${unit}`;
       });
       ResultFormatter.raw(
         result,
