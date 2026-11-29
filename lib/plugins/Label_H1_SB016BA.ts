@@ -14,6 +14,10 @@ const REPORT_SUMMARY =
 const SIGNED_VALUE = /^-?\d+$/;
 const ENGINE_VALUE = /^ *(\d+)$/;
 const EPR_VALUE = /^ {2}[0)](\d{4})$/;
+const ENGINE_SIDES = [
+  { key: 'left', code: 'L' },
+  { key: 'right', code: 'R' },
+] as const;
 const ENGINE_FIELDS = [
   {
     key: 'oil_quantity',
@@ -268,21 +272,19 @@ export class Label_H1_SB016BA extends DecoderPlugin {
       });
       if (values.every((value) => value === null)) continue;
 
-      const unitIndex = values[1] === null ? 0 : 1;
-      const formatted = values.map((value, index) => {
-        const side = index === 0 ? 'L' : 'R';
-        if (value === null) return `${side} —`;
-        const unit = index === unitIndex ? field.unit : '';
-        return `${side} ${value.toFixed(field.decimals)}${unit}`;
+      ENGINE_SIDES.forEach((side, index) => {
+        const value = values[index];
+        ResultFormatter.raw(
+          result,
+          `${field.key}_${side.key}`,
+          `${field.code}_${side.code}`,
+          `${field.label} (${side.code})`,
+          value === null
+            ? '—'
+            : `${value.toFixed(field.decimals)}${field.unit}`,
+          value,
+        );
       });
-      ResultFormatter.raw(
-        result,
-        field.key,
-        field.code,
-        field.label,
-        formatted.join(' / '),
-        values,
-      );
     }
     return remaining;
   }

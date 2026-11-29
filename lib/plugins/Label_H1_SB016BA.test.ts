@@ -58,14 +58,22 @@ describe('Label H1 SB016BA', () => {
       pitch_angle: 2.5,
       fuel_temperature: 11,
       total_air_temperature: -22,
-      oil_quantity: [21, 20],
-      oil_temperature: [70, 71],
-      oil_pressure: [43, 46],
-      n1: [89, 89],
-      n2: [100, 100],
-      fuel_flow: [7700, 7800],
-      tentative_egt: [600, 600],
-      engine_row_pressure: [3.6, 3.6],
+      oil_quantity_left: 21,
+      oil_quantity_right: 20,
+      oil_temperature_left: 70,
+      oil_temperature_right: 71,
+      oil_pressure_left: 43,
+      oil_pressure_right: 46,
+      n1_left: 89,
+      n1_right: 89,
+      n2_left: 100,
+      n2_right: 100,
+      fuel_flow_left: 7700,
+      fuel_flow_right: 7800,
+      tentative_egt_left: 600,
+      tentative_egt_right: 600,
+      engine_row_pressure_left: 3.6,
+      engine_row_pressure_right: 3.6,
     });
     expect(
       result.formatted.items.filter(({ code }) =>
@@ -108,26 +116,40 @@ describe('Label H1 SB016BA', () => {
         pitch_angle: 2.5,
         fuel_temperature: 11,
         total_air_temperature: -22.7,
-        engine_row_pressure: [3.63, 3.63],
-        oil_quantity: [23.17, 20.5],
-        oil_temperature: [70.4, 71.1],
-        oil_pressure: [43.2, 46],
-        n1: [89.6, 89.7],
-        n2: [100.3, 100.5],
-        fuel_flow: [7706, 7830],
-        tentative_egt: [611, 612],
+        engine_row_pressure_left: 3.63,
+        engine_row_pressure_right: 3.63,
+        oil_quantity_left: 23.17,
+        oil_quantity_right: 20.5,
+        oil_temperature_left: 70.4,
+        oil_temperature_right: 71.1,
+        oil_pressure_left: 43.2,
+        oil_pressure_right: 46,
+        n1_left: 89.6,
+        n1_right: 89.7,
+        n2_left: 100.3,
+        n2_right: 100.5,
+        fuel_flow_left: 7706,
+        fuel_flow_right: 7830,
+        tentative_egt_left: 611,
+        tentative_egt_right: 612,
       },
       formatted: {
         'Bank angle': '-0.2°',
         'Pitch angle': '2.5°',
         'Fuel temperature': '11 °C',
         'Total air temperature (TAT)': '-22.7 °C',
-        'Engine oil quantity': 'L 23.17 / R 20.50 US qt',
-        'Oil temperature': 'L 70.4 / R 71.1 °C',
-        'Oil pressure': 'L 43.2 / R 46.0 psi',
-        'Engine row pressure': 'L 3.63 / R 3.63 psia',
-        'Fan speed (N1)': 'L 89.6 / R 89.7%',
-        'Second shaft speed (N2)': 'L 100.3 / R 100.5%',
+        'Engine oil quantity (L)': '23.17 US qt',
+        'Engine oil quantity (R)': '20.50 US qt',
+        'Oil temperature (L)': '70.4 °C',
+        'Oil temperature (R)': '71.1 °C',
+        'Oil pressure (L)': '43.2 psi',
+        'Oil pressure (R)': '46.0 psi',
+        'Engine row pressure (L)': '3.63 psia',
+        'Engine row pressure (R)': '3.63 psia',
+        'Fan speed (N1) (L)': '89.6%',
+        'Fan speed (N1) (R)': '89.7%',
+        'Second shaft speed (N2) (L)': '100.3%',
+        'Second shaft speed (N2) (R)': '100.5%',
       },
       remainingEngineRows: ['...........', '...........'],
     },
@@ -151,29 +173,46 @@ describe('Label H1 SB016BA', () => {
         pitch_angle: 2.3,
         fuel_temperature: 12,
         total_air_temperature: -23.1,
-        engine_row_pressure: [3.62, 3.62],
-        oil_quantity: [15.35, 18.22],
-        oil_temperature: [116, 116.2],
-        oil_pressure: [103.3, 107.2],
-        n1: [88.7, 89.1],
-        n2: [90.6, 91.1],
-        n3: [90.9, 90.8],
-        fuel_flow: [9938, 10072],
-        tentative_egt: [621, 621],
-        tentative_epr: [2.028, 2.047],
+        engine_row_pressure_left: 3.62,
+        engine_row_pressure_right: 3.62,
+        oil_quantity_left: 15.35,
+        oil_quantity_right: 18.22,
+        oil_temperature_left: 116,
+        oil_temperature_right: 116.2,
+        oil_pressure_left: 103.3,
+        oil_pressure_right: 107.2,
+        n1_left: 88.7,
+        n1_right: 89.1,
+        n2_left: 90.6,
+        n2_right: 91.1,
+        n3_left: 90.9,
+        n3_right: 90.8,
+        fuel_flow_left: 9938,
+        fuel_flow_right: 10072,
+        tentative_egt_left: 621,
+        tentative_egt_right: 621,
+        tentative_epr_left: 2.028,
+        tentative_epr_right: 2.047,
       },
       formatted: {
         'Bank angle': '0.0°',
         'Pitch angle': '2.3°',
         'Fuel temperature': '12 °C',
         'Total air temperature (TAT)': '-23.1 °C',
-        'Engine oil quantity': 'L 15.35 / R 18.22 US qt',
-        'Oil temperature': 'L 116.0 / R 116.2 °C',
-        'Oil pressure': 'L 103.3 / R 107.2 psi',
-        'Engine row pressure': 'L 3.62 / R 3.62 psia',
-        'Fan speed (N1)': 'L 88.7 / R 89.1%',
-        'Second shaft speed (N2)': 'L 90.6 / R 91.1%',
-        'High-pressure shaft speed (N3)': 'L 90.9 / R 90.8%',
+        'Engine oil quantity (L)': '15.35 US qt',
+        'Engine oil quantity (R)': '18.22 US qt',
+        'Oil temperature (L)': '116.0 °C',
+        'Oil temperature (R)': '116.2 °C',
+        'Oil pressure (L)': '103.3 psi',
+        'Oil pressure (R)': '107.2 psi',
+        'Engine row pressure (L)': '3.62 psia',
+        'Engine row pressure (R)': '3.62 psia',
+        'Fan speed (N1) (L)': '88.7%',
+        'Fan speed (N1) (R)': '89.1%',
+        'Second shaft speed (N2) (L)': '90.6%',
+        'Second shaft speed (N2) (R)': '91.1%',
+        'High-pressure shaft speed (N3) (L)': '90.9%',
+        'High-pressure shaft speed (N3) (R)': '90.8%',
       },
       remainingEngineRows: ['', ''],
     },
@@ -184,15 +223,18 @@ describe('Label H1 SB016BA', () => {
     expect(result.decoded).toBe(true);
     expect(result.decoder.decodeLevel).toBe('partial');
     expect(result.raw).toMatchObject(fixture.raw);
-    expect(result.raw.n3).toEqual(fixture.raw.n3);
-    expect(result.raw.tentative_epr).toEqual(fixture.raw.tentative_epr);
+    expect(result.raw.n3_left).toEqual(fixture.raw.n3_left);
+    expect(result.raw.n3_right).toEqual(fixture.raw.n3_right);
+    expect(result.raw.tentative_epr_left).toEqual(
+      fixture.raw.tentative_epr_left,
+    );
+    expect(result.raw.tentative_epr_right).toEqual(
+      fixture.raw.tentative_epr_right,
+    );
     const formatted = Object.fromEntries(
       result.formatted.items.map(({ label, value }) => [label, value]),
     );
     expect(formatted).toMatchObject(fixture.formatted);
-    expect(formatted['High-pressure shaft speed (N3)']).toBe(
-      fixture.formatted['High-pressure shaft speed (N3)'],
-    );
     expect(result.remaining.text?.split('\n')).toEqual([
       fixture.rows[0].slice('SB016BA_'.length),
       fixture.rows[1],
@@ -209,12 +251,20 @@ describe('Label H1 SB016BA', () => {
     engineRows[5] = '1331 11032279 804 815  00 6342541  )1425 291';
     const result = plugin.decode({ ...message, text: engineRows.join('\n') });
 
-    expect(result.raw.n3).toBeUndefined();
-    expect(result.raw.tentative_egt).toEqual([542, 541]);
-    expect(result.raw.tentative_epr).toEqual([null, 1.425]);
-    expect(result.raw.oil_temperature).toEqual([103.8, 110.3]);
-    expect(result.raw.oil_pressure).toEqual([240.1, 227.9]);
-    expect(result.raw.engine_row_pressure).toEqual([2.86, 2.91]);
+    expect(result.raw.n3_left).toBeUndefined();
+    expect(result.raw.n3_right).toBeUndefined();
+    expect(result.raw).toMatchObject({
+      tentative_egt_left: 542,
+      tentative_egt_right: 541,
+      tentative_epr_left: null,
+      tentative_epr_right: 1.425,
+      oil_temperature_left: 103.8,
+      oil_temperature_right: 110.3,
+      oil_pressure_left: 240.1,
+      oil_pressure_right: 227.9,
+      engine_row_pressure_left: 2.86,
+      engine_row_pressure_right: 2.91,
+    });
     expect(result.remaining.text?.split('\n').slice(4, 6)).toEqual([
       '  00.......',
       '  00',
@@ -222,16 +272,28 @@ describe('Label H1 SB016BA', () => {
     expect(result.formatted.items).toEqual(
       expect.arrayContaining([
         {
-          type: 'tentative_egt',
-          code: 'EGT',
-          label: 'Exhaust gas temperature (EGT)',
-          value: 'L 542 / R 541 °C',
+          type: 'tentative_egt_left',
+          code: 'EGT_L',
+          label: 'Exhaust gas temperature (EGT) (L)',
+          value: '542 °C',
         },
         {
-          type: 'tentative_epr',
-          code: 'EPR',
-          label: 'Engine pressure ratio (EPR)',
-          value: 'L — / R 1.425',
+          type: 'tentative_egt_right',
+          code: 'EGT_R',
+          label: 'Exhaust gas temperature (EGT) (R)',
+          value: '541 °C',
+        },
+        {
+          type: 'tentative_epr_left',
+          code: 'EPR_L',
+          label: 'Engine pressure ratio (EPR) (L)',
+          value: '—',
+        },
+        {
+          type: 'tentative_epr_right',
+          code: 'EPR_R',
+          label: 'Engine pressure ratio (EPR) (R)',
+          value: '1.425',
         },
       ]),
     );
@@ -254,27 +316,33 @@ describe('Label H1 SB016BA', () => {
       ' 00)....................',
       '...............',
     ]);
-    expect(result.raw.oil_quantity).toEqual([null, 20]);
-    expect(result.raw.oil_temperature).toEqual([null, 71]);
-    expect(result.raw.oil_pressure).toEqual([43, null]);
-    expect(result.raw.engine_row_pressure).toEqual([null, 3.6]);
-    expect(result.formatted.items).toContainEqual({
-      type: 'oil_quantity',
-      code: 'OILQ',
-      label: 'Engine oil quantity',
-      value: 'L — / R 20.00 US qt',
+    expect(result.raw).toMatchObject({
+      oil_quantity_left: null,
+      oil_quantity_right: 20,
+      oil_temperature_left: null,
+      oil_temperature_right: 71,
+      oil_pressure_left: 43,
+      oil_pressure_right: null,
+      engine_row_pressure_left: null,
+      engine_row_pressure_right: 3.6,
     });
     expect(result.formatted.items).toContainEqual({
-      type: 'oil_pressure',
-      code: 'OILP',
-      label: 'Oil pressure',
-      value: 'L 43.0 psi / R —',
+      type: 'oil_quantity_right',
+      code: 'OILQ_R',
+      label: 'Engine oil quantity (R)',
+      value: '20.00 US qt',
     });
     expect(result.formatted.items).toContainEqual({
-      type: 'engine_row_pressure',
-      code: 'PRESS',
-      label: 'Engine row pressure',
-      value: 'L — / R 3.60 psia',
+      type: 'oil_pressure_right',
+      code: 'OILP_R',
+      label: 'Oil pressure (R)',
+      value: '—',
+    });
+    expect(result.formatted.items).toContainEqual({
+      type: 'engine_row_pressure_right',
+      code: 'PRESS_R',
+      label: 'Engine row pressure (R)',
+      value: '3.60 psia',
     });
   });
 
@@ -348,7 +416,8 @@ describe('Label H1 SB016BA', () => {
       pitch_angle: -0.2,
       fuel_temperature: 35,
       total_air_temperature: 42.4,
-      engine_row_pressure: [14.45, 14.45],
+      engine_row_pressure_left: 14.45,
+      engine_row_pressure_right: 14.45,
     });
     expect(result.remaining.text?.split('\r\n')[2]).toBe('000M03');
     expect(result.remaining.text?.split('\r\n').at(-1)).toBe('106 95 97');
