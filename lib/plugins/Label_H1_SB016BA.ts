@@ -13,12 +13,24 @@ const REPORT_SUMMARY =
   /^(TA|ER|DC)((?:[01]\d|2[0-3])[0-5]\d[0-5]\d)([ .\d-]{15})( *\d{1,5})(\d{3})(\d{3})([A-Z]\d{2})$/;
 const SIGNED_VALUE = /^-?\d+$/;
 const ENGINE_VALUE = /^ *(\d+)$/;
+const GENERATOR_TEMPERATURE_VALUE = /^ *(-?\d+)$/;
 const EPR_VALUE = /^ {2}[0)](\d{4})$/;
 const ENGINE_SIDES = [
   { key: 'left', code: 'L' },
   { key: 'right', code: 'R' },
 ] as const;
-const ENGINE_FIELDS = [
+
+interface EngineField {
+  key: string;
+  code: string;
+  label: string;
+  columns: readonly [number, number];
+  decimals: number;
+  unit: string;
+  pattern?: RegExp;
+}
+
+const ENGINE_FIELDS: readonly EngineField[] = [
   {
     key: 'oil_quantity',
     code: 'OILQ',
@@ -90,6 +102,7 @@ const ENGINE_FIELDS = [
     columns: [33, 40],
     decimals: 3,
     unit: '',
+    pattern: EPR_VALUE,
   },
   {
     key: 'engine_row_pressure',
@@ -99,7 +112,48 @@ const ENGINE_FIELDS = [
     decimals: 2,
     unit: ' psia',
   },
-] as const;
+];
+
+// The generator temperature interpretations fit the captures, but the wire
+// layout is unverified.
+const AUXILIARY_ENGINE_FIELDS: readonly EngineField[] = [
+  {
+    key: 'idg_oil_inlet_temperature',
+    code: 'IDGTI',
+    label: 'IDG oil inlet temperature',
+    columns: [0, 4],
+    decimals: 0,
+    unit: ' °C',
+    pattern: GENERATOR_TEMPERATURE_VALUE,
+  },
+  {
+    key: 'idg_oil_outlet_temperature',
+    code: 'IDGTO',
+    label: 'IDG oil outlet temperature',
+    columns: [4, 8],
+    decimals: 0,
+    unit: ' °C',
+    pattern: GENERATOR_TEMPERATURE_VALUE,
+  },
+  {
+    key: 'backup_generator_oil_inlet_temperature',
+    code: 'BUGTI',
+    label: 'Backup generator oil inlet temperature',
+    columns: [12, 17],
+    decimals: 1,
+    unit: ' °C',
+    pattern: GENERATOR_TEMPERATURE_VALUE,
+  },
+  {
+    key: 'backup_generator_oil_outlet_temperature',
+    code: 'BUGTO',
+    label: 'Backup generator oil outlet temperature',
+    columns: [17, 22],
+    decimals: 1,
+    unit: ' °C',
+    pattern: GENERATOR_TEMPERATURE_VALUE,
+  },
+];
 
 /** H1 engine condition report with nine fixed-width rows after block assembly. */
 export class Label_H1_SB016BA extends DecoderPlugin {
@@ -232,10 +286,16 @@ export class Label_H1_SB016BA extends DecoderPlugin {
       );
     }
 
-    const remainingEngineRows = this.addEngineFields(result, [
-      lines[4],
-      lines[5],
-    ]);
+    const remainingEngineRows = this.addEngineFields(
+      result,
+      [lines[4], lines[5]],
+      ENGINE_FIELDS,
+    );
+    const remainingAuxiliaryRows = this.addEngineFields(
+      result,
+      [lines[6], lines[7]],
+      AUXILIARY_ENGINE_FIELDS,
+    );
     ResultFormatter.unknownArr(
       result,
       [
@@ -244,7 +304,8 @@ export class Label_H1_SB016BA extends DecoderPlugin {
         remainingSummary + trailingValue + suffix,
         lines[3],
         ...remainingEngineRows,
-        ...lines.slice(6),
+        ...remainingAuxiliaryRows,
+        lines[8],
       ],
       body.includes('\r\n') ? '\r\n' : '\n',
     );
@@ -252,12 +313,18 @@ export class Label_H1_SB016BA extends DecoderPlugin {
     return result;
   }
 
-  private addEngineFields(result: DecodeResult, rows: [string, string]) {
+  private addEngineFields(
+    result: DecodeResult,
+    rows: [string, string],
+    fields: readonly EngineField[],
+  ) {
     const remaining = ['', ''];
-    for (const field of ENGINE_FIELDS) {
+    let previousEnd = 0;
+    for (const field of fields) {
       const [start, end] = field.columns;
-      const pattern = field.code === 'EPR' ? EPR_VALUE : ENGINE_VALUE;
+      const pattern = field.pattern ?? ENGINE_VALUE;
       const values = rows.map((row, index) => {
+        remaining[index] += row.slice(previousEnd, start);
         const rawReading = row.slice(start, end);
         const reading = pattern.exec(rawReading)?.[1];
         // Two-spool captures use dots or a padded 00 in the third-speed slot.
@@ -270,6 +337,7 @@ export class Label_H1_SB016BA extends DecoderPlugin {
         }
         return Number(reading) / 10 ** field.decimals;
       });
+      previousEnd = end;
       if (values.every((value) => value === null)) continue;
 
       ENGINE_SIDES.forEach((side, index) => {
@@ -286,6 +354,6 @@ export class Label_H1_SB016BA extends DecoderPlugin {
         );
       });
     }
-    return remaining;
+    return rows.map((row, index) => remaining[index] + row.slice(previousEnd));
   }
 }

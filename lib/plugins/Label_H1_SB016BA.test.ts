@@ -10,7 +10,7 @@ const rows = [
   '2100  700 430 8901000.... 7700600....... 360',
   '2000  710 460 8901000.... 7800600....... 360',
   '  60  70 530  490  560    0    1000000000FA8',
-  '  60  70 490  510  600    0    0000000000FA8',
+  '  60  70 490  510  601    0    0000000000FA8',
   ' 85100105',
 ];
 const message = { label: 'H1', sublabel: '10', text: rows.join('\n') };
@@ -74,6 +74,14 @@ describe('Label H1 SB016BA', () => {
       tentative_egt_right: 600,
       engine_row_pressure_left: 3.6,
       engine_row_pressure_right: 3.6,
+      idg_oil_inlet_temperature_left: 60,
+      idg_oil_inlet_temperature_right: 60,
+      idg_oil_outlet_temperature_left: 70,
+      idg_oil_outlet_temperature_right: 70,
+      backup_generator_oil_inlet_temperature_left: 49,
+      backup_generator_oil_inlet_temperature_right: 51,
+      backup_generator_oil_outlet_temperature_left: 56,
+      backup_generator_oil_outlet_temperature_right: 60.1,
     });
     expect(
       result.formatted.items.filter(({ code }) =>
@@ -89,7 +97,9 @@ describe('Label H1 SB016BA', () => {
         rows[3],
         '...........',
         '...........',
-        ...rows.slice(6),
+        ' 530    0    1000000000FA8',
+        ' 490    0    0000000000FA8',
+        rows[8],
       ].join(newline),
     );
     expect(result.message?.text).toBe(input.text);
@@ -132,6 +142,14 @@ describe('Label H1 SB016BA', () => {
         fuel_flow_right: 7830,
         tentative_egt_left: 611,
         tentative_egt_right: 612,
+        idg_oil_inlet_temperature_left: 60,
+        idg_oil_inlet_temperature_right: 64,
+        idg_oil_outlet_temperature_left: 70,
+        idg_oil_outlet_temperature_right: 71,
+        backup_generator_oil_inlet_temperature_left: 49,
+        backup_generator_oil_inlet_temperature_right: 51,
+        backup_generator_oil_outlet_temperature_left: 56,
+        backup_generator_oil_outlet_temperature_right: 60,
       },
       formatted: {
         'Bank angle': '-0.2°',
@@ -142,6 +160,14 @@ describe('Label H1 SB016BA', () => {
         'Engine oil quantity (R)': '20.50 US qt',
         'Oil temperature (L)': '70.4 °C',
         'Oil temperature (R)': '71.1 °C',
+        'IDG oil inlet temperature (L)': '60 °C',
+        'IDG oil inlet temperature (R)': '64 °C',
+        'IDG oil outlet temperature (L)': '70 °C',
+        'IDG oil outlet temperature (R)': '71 °C',
+        'Backup generator oil inlet temperature (L)': '49.0 °C',
+        'Backup generator oil inlet temperature (R)': '51.0 °C',
+        'Backup generator oil outlet temperature (L)': '56.0 °C',
+        'Backup generator oil outlet temperature (R)': '60.0 °C',
         'Oil pressure (L)': '43.2 psi',
         'Oil pressure (R)': '46.0 psi',
         'Engine row pressure (L)': '3.63 psia',
@@ -152,6 +178,10 @@ describe('Label H1 SB016BA', () => {
         'Second shaft speed (N2) (R)': '100.5%',
       },
       remainingEngineRows: ['...........', '...........'],
+      remainingAuxiliaryRows: [
+        ' 533    0    1000000000FA8',
+        ' 493    0    0000000000FA8',
+      ],
     },
     {
       capture: 'G-YMMI at 20:26:54 UTC',
@@ -193,6 +223,14 @@ describe('Label H1 SB016BA', () => {
         tentative_egt_right: 621,
         tentative_epr_left: 2.028,
         tentative_epr_right: 2.047,
+        idg_oil_inlet_temperature_left: 60,
+        idg_oil_inlet_temperature_right: 65,
+        idg_oil_outlet_temperature_left: 75,
+        idg_oil_outlet_temperature_right: 81,
+        backup_generator_oil_inlet_temperature_left: 62,
+        backup_generator_oil_inlet_temperature_right: 60,
+        backup_generator_oil_outlet_temperature_left: 70,
+        backup_generator_oil_outlet_temperature_right: 68,
       },
       formatted: {
         'Bank angle': '0.0°',
@@ -203,6 +241,14 @@ describe('Label H1 SB016BA', () => {
         'Engine oil quantity (R)': '18.22 US qt',
         'Oil temperature (L)': '116.0 °C',
         'Oil temperature (R)': '116.2 °C',
+        'IDG oil inlet temperature (L)': '60 °C',
+        'IDG oil inlet temperature (R)': '65 °C',
+        'IDG oil outlet temperature (L)': '75 °C',
+        'IDG oil outlet temperature (R)': '81 °C',
+        'Backup generator oil inlet temperature (L)': '62.0 °C',
+        'Backup generator oil inlet temperature (R)': '60.0 °C',
+        'Backup generator oil outlet temperature (L)': '70.0 °C',
+        'Backup generator oil outlet temperature (R)': '68.0 °C',
         'Oil pressure (L)': '103.3 psi',
         'Oil pressure (R)': '107.2 psi',
         'Engine row pressure (L)': '3.62 psia',
@@ -215,6 +261,10 @@ describe('Label H1 SB016BA', () => {
         'High-pressure shaft speed (N3) (R)': '90.8%',
       },
       remainingEngineRows: ['', ''],
+      remainingAuxiliaryRows: [
+        ' 413..................0028',
+        ' 613..................0028',
+      ],
     },
   ])('decodes the $capture SDR capture', (fixture) => {
     const text = fixture.rows.join('\n');
@@ -241,7 +291,39 @@ describe('Label H1 SB016BA', () => {
       '000M07',
       fixture.rows[3],
       ...fixture.remainingEngineRows,
-      ...fixture.rows.slice(6),
+      ...fixture.remainingAuxiliaryRows,
+      fixture.rows[8],
+    ]);
+  });
+
+  test('decodes generator oil temperatures in a PW4090 report', () => {
+    const text = [
+      'SB016BA_ 59034-353..........15DC',
+      '034-355..........12DC',
+      'ER123616  00  19-14-32538999843000E22',
+      ' 800 600 200  20    5 70',
+      '1611 10442144 826 831  00 6428557  )1409 280',
+      '1436 10102272 825 829  00 6552557  )1408 275',
+      '  74  86 383  930 1000..........800082040880',
+      '  76  88 383  170  260..........800084040880',
+      ' 68103 83',
+    ].join('\n');
+    const result = decoder.decode({ ...message, text });
+
+    expect(result.raw).toMatchObject({
+      idg_oil_inlet_temperature_left: 74,
+      idg_oil_outlet_temperature_left: 86,
+      idg_oil_inlet_temperature_right: 76,
+      idg_oil_outlet_temperature_right: 88,
+      backup_generator_oil_inlet_temperature_left: 93,
+      backup_generator_oil_outlet_temperature_left: 100,
+      backup_generator_oil_inlet_temperature_right: 17,
+      backup_generator_oil_outlet_temperature_right: 26,
+    });
+    expect(result.remaining.text?.split('\n').slice(-3)).toEqual([
+      ' 383..........800082040880',
+      ' 383..........800084040880',
+      ' 68103 83',
     ]);
   });
 
@@ -304,7 +386,8 @@ describe('Label H1 SB016BA', () => {
       .replace(' -02  25', '........')
       .replace('2100  700', ' 00).....')
       .replace(' 460', '....')
-      .replace(' 360', '....');
+      .replace(' 360', '....')
+      .replace('  60  70 530  490', '  -4  0) 530   0)');
     const result = plugin.decode({ ...message, text });
 
     expect(result.decoder.decodeLevel).toBe('partial');
@@ -316,6 +399,9 @@ describe('Label H1 SB016BA', () => {
       ' 00)....................',
       '...............',
     ]);
+    expect(result.remaining.text?.split('\n')[6]).toBe(
+      '  0) 530   0)    0    1000000000FA8',
+    );
     expect(result.raw).toMatchObject({
       oil_quantity_left: null,
       oil_quantity_right: 20,
@@ -325,6 +411,13 @@ describe('Label H1 SB016BA', () => {
       oil_pressure_right: null,
       engine_row_pressure_left: null,
       engine_row_pressure_right: 3.6,
+      idg_oil_inlet_temperature_left: -4,
+      idg_oil_outlet_temperature_left: null,
+      idg_oil_outlet_temperature_right: 70,
+      backup_generator_oil_inlet_temperature_left: null,
+      backup_generator_oil_inlet_temperature_right: 51,
+      backup_generator_oil_outlet_temperature_left: 56,
+      backup_generator_oil_outlet_temperature_right: 60.1,
     });
     expect(result.formatted.items).toContainEqual({
       type: 'oil_quantity_right',
